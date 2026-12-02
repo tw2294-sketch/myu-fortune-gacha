@@ -203,6 +203,214 @@ p.lead{text-align:center;color:var(--muted);font-size:13px;margin:0 0 14px}
 .hero .tint{position:absolute;inset:0;mix-blend-mode:color;opacity:.45;z-index:2;pointer-events:none}
 .fcard .face .tint{position:absolute;inset:0;mix-blend-mode:color;opacity:.45;pointer-events:none}
 
+/* ============ GAME UI OVERHAUL (2026-12) ============ */
+body{background:
+  radial-gradient(90% 55% at 85% -5%, rgba(96,64,200,.34), transparent 60%),
+  radial-gradient(70% 45% at 8% 12%, rgba(38,92,180,.26), transparent 60%),
+  radial-gradient(120% 90% at 50% 0%, #2a1e57 0%, var(--ink) 55%, #06051a 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 42%, transparent 55%, rgba(2,1,10,.55) 100%)}
+.app{max-width:560px;padding:10px 12px 118px}
+.topbar{position:sticky;top:0;z-index:30;margin:0 -12px;padding:10px 12px 10px;
+  background:linear-gradient(180deg,rgba(10,8,30,.92),rgba(10,8,30,.78));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(217,164,65,.35);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:9px;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--cream)}
+.brand-mark{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:19px;color:#ffe9a8;
+  background:radial-gradient(circle at 35% 30%,#3a2a72,#171138);border:1px solid rgba(255,220,140,.75);
+  box-shadow:0 0 14px rgba(217,164,65,.45),inset 0 0 10px rgba(217,164,65,.35)}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-text strong{font-family:"Hiragino Mincho ProN",serif;font-size:13.5px;letter-spacing:.03em;white-space:nowrap;
+  background:linear-gradient(90deg,#ffe9a8,#d9a441);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-text small{font-size:8.5px;letter-spacing:.24em;color:var(--muted)}
+.hud-stack{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.hud-chip{font-size:10px;letter-spacing:.08em;color:var(--muted);border:1px solid rgba(255,255,255,.16);
+  background:rgba(16,12,44,.65);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.hud-chip.gold{color:#ffe9a8;border-color:rgba(217,164,65,.55);background:rgba(64,44,8,.5)}
+.topbtns{display:none}
+
+.game-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);z-index:40;
+  display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(12,9,34,.82),rgba(8,6,24,.95));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid rgba(217,164,65,.45);box-shadow:0 -12px 30px rgba(0,0,0,.45)}
+.gnav{flex:1;background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:10.5px;padding:7px 0 5px;border-radius:13px;transition:color .2s,background .2s}
+.gnav-icon{font-size:17px;line-height:1}
+.gnav.active{color:#ffe9a8;background:rgba(217,164,65,.15);box-shadow:inset 0 0 0 1px rgba(217,164,65,.4),0 0 16px rgba(217,164,65,.18)}
+.gnav:active{transform:scale(.96)}
+
+.date{display:inline-block;margin:14px auto 0;padding:4px 14px;border:1px solid rgba(217,164,65,.4);border-radius:999px;background:rgba(16,12,44,.6)}
+#view>p.date{display:block;width:fit-content}
+h2.title{font-size:22px;letter-spacing:.06em}
+.kicker{font-size:10.5px;letter-spacing:.3em;color:var(--gold2);text-align:center;display:block}
+
+.quest-track{display:flex;align-items:center;gap:8px;margin:12px 2px 4px}
+.quest-track i{flex:1;height:2px;background:linear-gradient(90deg,rgba(217,164,65,.15),rgba(217,164,65,.55),rgba(217,164,65,.15))}
+.quest-track .qt{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.quest-track .qt b{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:11px;
+  border:1px solid rgba(255,255,255,.25);background:rgba(16,12,44,.7);color:var(--muted)}
+.quest-track .qt.on{color:#ffe9a8}
+.quest-track .qt.on b{background:linear-gradient(180deg,#ffdf8e,#d9a441);color:#241a05;border-color:#ffe9a8;box-shadow:0 0 12px rgba(217,164,65,.6)}
+.quest-track .qt.done{color:#d9c98a}
+.quest-track .qt.done b{border-color:rgba(217,164,65,.6);color:#ffe9a8}
+.quest-track.small{margin-top:10px}
+
+.scene{border-radius:24px;border:1px solid rgba(255,220,140,.55);
+  box-shadow:0 24px 50px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.05),inset 0 0 60px rgba(20,10,60,.35)}
+.scene::after{content:"";position:absolute;inset:9px;border:1px solid rgba(255,233,168,.16);border-radius:17px;pointer-events:none;z-index:4}
+.scene-hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;z-index:3}
+.scene-hud span{font-size:10.5px;letter-spacing:.12em;color:#ffe9a8;padding:5px 11px;border-radius:999px;
+  background:rgba(8,6,26,.62);border:1px solid rgba(217,164,65,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.myu-dialog{position:absolute;left:14px;right:14px;bottom:282px;z-index:3;padding:10px 13px 9px;
+  background:linear-gradient(160deg,rgba(24,18,58,.88),rgba(10,8,30,.9));border:1px solid rgba(255,220,140,.55);border-radius:15px 15px 15px 5px;
+  box-shadow:0 12px 26px rgba(0,0,0,.45);animation:dialogIn .5s .25s ease both}
+.myu-dialog .speaker{position:absolute;top:-10px;left:10px;font-size:10px;letter-spacing:.14em;color:#241a05;font-weight:700;
+  background:linear-gradient(180deg,#ffdf8e,#d9a441);border-radius:999px;padding:2px 10px}
+.myu-dialog p{margin:2px 0 0;font-size:12.5px;line-height:1.65;color:var(--cream)}
+@keyframes dialogIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.scene .cand{position:relative;border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(52,38,110,.78),rgba(14,10,36,.84));
+  box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,233,168,.14)}
+.scene .cand::before{content:"";position:absolute;inset:6px;border:1px solid rgba(255,233,168,.22);border-radius:15px;pointer-events:none}
+.scene .cand::after{content:"";position:absolute;left:18%;right:18%;bottom:7px;height:10px;border-radius:50%;
+  background:radial-gradient(50% 100% at 50% 50%,rgba(255,214,120,.5),transparent 70%);pointer-events:none}
+.scene .cand .num{width:52px;height:34px;display:grid;place-items:center;border-radius:999px;font-size:21px;
+  background:radial-gradient(120% 140% at 50% 0%,rgba(255,233,168,.22),rgba(10,8,30,.35));border:1px solid rgba(255,220,140,.4)}
+.scene .cand .tap-tag{font-size:9px;letter-spacing:.34em;color:#ffe9a8;border:1px solid rgba(255,220,140,.55);
+  border-radius:999px;padding:2px 8px 2px 11px;margin-top:3px;animation:tapPulse 1.8s ease-in-out infinite}
+@keyframes tapPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.scene .cand.picked{animation:candPick .55s ease both;border-color:#ffe9a8}
+@keyframes candPick{35%{transform:translateY(-14px) scale(1.045)}100%{transform:translateY(-6px) scale(1.02)}}
+.scene .cand.dimmed{opacity:.38;filter:saturate(.5)}
+#view.choosing .cand{pointer-events:none}
+
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.board-head .title{margin:4px 0 0;text-align:left}
+.board-head .kicker{text-align:left}
+.progress-orb{flex:none;width:66px;height:66px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 28%,#3d2c78,#120d2e 72%);border:2px solid rgba(255,220,140,.75);
+  box-shadow:0 0 20px rgba(217,164,65,.35),inset 0 0 14px rgba(217,164,65,.3);line-height:1.05}
+.progress-orb strong{font-size:19px;color:#ffe9a8}
+.progress-orb span{font-size:10px;color:var(--muted)}
+.progress-orb small{font-size:8.5px;letter-spacing:.2em;color:var(--gold2)}
+.progress-track{height:10px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,220,140,.25);
+  overflow:hidden;margin-top:10px;box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
+.progress-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8f7ff5,#d9a441,#ffe9a8);
+  box-shadow:0 0 12px rgba(255,214,120,.7);transition:width .6s ease}
+
+.grid{gap:14px;padding:16px 14px;border-radius:24px;margin-top:14px;perspective:1000px;
+  background:linear-gradient(165deg,rgba(43,32,96,.55),rgba(10,8,30,.72));
+  border:1px solid rgba(255,220,140,.35);box-shadow:0 22px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}
+.fcard{height:224px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.4))}
+.grid .fcard{animation:floaty 6.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*.45s)}
+.grid.deal-in .fcard{animation:dealIn .7s cubic-bezier(.2,.8,.3,1.18) both;animation-delay:calc(var(--i,0)*.09s)}
+@keyframes dealIn{0%{opacity:0;transform:translateY(52px) rotateX(42deg) scale(.9)}60%{opacity:1}100%{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+.face{border:2px solid rgba(255,220,140,.5);border-radius:17px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 0 34px rgba(10,6,30,.35)}
+.card-state{position:absolute;top:8px;left:8px;z-index:5;font-size:9.5px;letter-spacing:.14em;color:#e9e2ff;
+  background:rgba(10,8,32,.72);border:1px solid rgba(190,170,255,.55);border-radius:999px;padding:3px 9px;backdrop-filter:blur(4px)}
+.card-state.open{color:#ffe9a8;border-color:rgba(255,220,140,.8);background:rgba(64,44,8,.72)}
+.rarity{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#241a05;
+  background:linear-gradient(180deg,#ffdf8e,#d9a441);border-radius:999px;padding:3px 11px;box-shadow:0 0 14px rgba(255,214,120,.75)}
+.rarity.rainbow{color:#fff;background:linear-gradient(90deg,#ff7eb6,#ffb86b,#fff27a,#7ae0a3,#6bb8ff,#b48cff,#ff7eb6);
+  background-size:220% 100%;animation:rainbowSlide 2.6s linear infinite;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+@keyframes rainbowSlide{to{background-position:220% 0}}
+.fcard.spark-gold .face.back{border-color:#ffd977;box-shadow:0 0 0 2px rgba(217,164,65,.85),0 0 30px rgba(255,205,90,.8)}
+.fcard.spark-rainbow .face.back{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 34px rgba(160,220,255,.95)}
+.fcard.revealing .inner{transition-duration:1.05s}
+.fcard.flipped .face.front::before{content:"";position:absolute;inset:-25%;z-index:3;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);
+  transform:translateX(-130%);animation:shineSweep 1s .4s ease forwards}
+@keyframes shineSweep{to{transform:translateX(130%)}}
+
+.result-banner{margin-top:14px;text-align:center;padding:12px 10px 10px;border-radius:16px;
+  background:linear-gradient(160deg,rgba(49,38,102,.9),rgba(13,10,34,.94));
+  border:1px solid rgba(255,220,140,.5);box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.09);
+  animation:bannerIn .55s cubic-bezier(.2,.8,.3,1.2) both}
+.result-banner span{display:block;font-size:10px;letter-spacing:.34em;color:var(--gold2)}
+.result-banner strong{display:block;margin-top:3px;font-family:"Hiragino Mincho ProN",serif;font-size:21px;letter-spacing:.1em;color:var(--cream)}
+.result-banner.gold strong{color:#ffe9a8}
+.result-banner.rainbow{border-color:rgba(255,255,255,.75)}
+.result-banner.rainbow strong{background:linear-gradient(90deg,#ff9ec4,#ffe29a,#a5f2c0,#9ec9ff,#d3a5ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes bannerIn{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+.hero.result-hero{border-radius:22px;border:2px solid rgba(255,220,140,.55);box-shadow:0 22px 44px rgba(0,0,0,.48)}
+.hero.result-hero img{height:320px}
+.hero.result-hero .head{font-size:33px}
+
+.sections{gap:12px}
+.sect{display:flex;gap:12px;align-items:flex-start;border-radius:17px;padding:14px;
+  background:linear-gradient(160deg,rgba(43,33,94,.88),rgba(14,11,38,.94));
+  border:1px solid rgba(255,220,140,.34);box-shadow:0 12px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07)}
+.sect-badge{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;letter-spacing:.05em;
+  color:#ffe9a8;border:1px solid rgba(255,220,140,.7);background:radial-gradient(circle at 35% 28%,#413176,#150f31);
+  box-shadow:inset 0 0 9px rgba(217,164,65,.35)}
+.sect-body{flex:1;min-width:0}
+.sect-body h3{margin:2px 0 6px}
+.bar .fill{transform-origin:left;animation:fillGrow .9s .35s cubic-bezier(.2,.8,.3,1) both}
+@keyframes fillGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tile{border-radius:12px;background:linear-gradient(160deg,rgba(20,15,52,.85),rgba(9,7,28,.9))}
+
+.actions{gap:10px}
+.imgbtn{border:1px solid rgba(255,233,168,.65);border-radius:14px;min-height:54px;
+  box-shadow:0 10px 22px rgba(0,0,0,.4),inset 0 0 0 1px rgba(0,0,0,.3)}
+.primary{position:relative;overflow:hidden;border:1px solid rgba(255,240,200,.85);border-radius:16px;
+  box-shadow:0 0 0 2px rgba(96,62,8,.55),0 14px 28px rgba(0,0,0,.45),inset 0 0 18px rgba(120,76,8,.35)}
+.primary::after{content:"";position:absolute;inset:-30%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);
+  transform:translateX(-130%);animation:shineSweep 3.8s 1.2s ease-in-out infinite}
+
+.hrow,.setrow{border-radius:17px;background:linear-gradient(160deg,rgba(43,33,94,.85),rgba(14,11,38,.94));
+  border:1px solid rgba(255,220,140,.32);box-shadow:0 12px 26px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
+.hchip{border-radius:12px;padding:8px 12px;background:linear-gradient(160deg,rgba(24,18,58,.9),rgba(9,7,28,.92))}
+.hchip:active{transform:scale(.97)}
+.modal{align-items:flex-end}
+.modalcard{border-radius:24px 24px 0 0;background:linear-gradient(170deg,#241a52,#120d2e);
+  box-shadow:0 -18px 44px rgba(0,0,0,.55);animation:sheetUp .38s cubic-bezier(.2,.8,.3,1.1) both}
+@keyframes sheetUp{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
+.toast{border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.5);font-weight:600}
+
+.fx-overlay{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(60% 45% at 50% 46%,rgba(64,44,140,.5),rgba(4,3,16,.93) 75%);
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.fx-overlay.on{opacity:1;visibility:visible}
+.fx-rings{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:0;height:0}
+.fx-rings i{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(255,220,140,.65)}
+.fx-rings i:nth-child(1){width:150px;height:150px;margin:-75px;border-style:dashed;animation:spin 9s linear infinite}
+.fx-rings i:nth-child(2){width:230px;height:230px;margin:-115px;border-color:rgba(160,140,255,.5);animation:spinRev 14s linear infinite}
+.fx-rings i:nth-child(3){width:320px;height:320px;margin:-160px;border-color:rgba(255,220,140,.25);border-style:dashed;animation:spin 22s linear infinite}
+.fx-star{font-size:44px;color:#ffe9a8;text-shadow:0 0 26px rgba(255,214,120,.95);animation:fxPulse 1s ease-in-out infinite}
+@keyframes fxPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.fx-text{font-family:"Hiragino Mincho ProN",serif;font-size:19px;letter-spacing:.14em;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.fx-sub{font-size:9.5px;letter-spacing:.4em;color:var(--muted)}
+.screen-flash{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;
+  background:radial-gradient(70% 55% at 50% 45%,rgba(255,224,150,.85),rgba(255,190,80,.25) 55%,transparent 78%)}
+.screen-flash.rainbow{background:radial-gradient(70% 55% at 50% 45%,rgba(255,255,255,.95),rgba(170,210,255,.4) 45%,rgba(255,160,220,.22) 70%,transparent 82%)}
+.screen-flash.on{animation:flashA .62s ease-out}
+@keyframes flashA{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+.burst{position:fixed;z-index:75;width:0;height:0;pointer-events:none}
+.burst i{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;background:#ffe9a8;
+  box-shadow:0 0 9px rgba(255,214,120,.95);animation:burstFly .85s cubic-bezier(.1,.7,.3,1) forwards}
+.burst.rainbow i:nth-child(3n){background:#ff9ec4}.burst.rainbow i:nth-child(3n+1){background:#9ec9ff}.burst.rainbow i:nth-child(3n+2){background:#a5f2c0}
+@keyframes burstFly{0%{opacity:1;transform:translate(-50%,-50%) rotate(var(--a)) translateY(0) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(.15)}}
+
+@media (max-width:380px){
+  .fcard{height:212px}
+  .brand-text strong{font-size:12px}
+  .hud-chip{font-size:9px;padding:3px 7px}
+  .myu-dialog{bottom:274px}
+}
+@media (prefers-reduced-motion: reduce){
+  .fx-rings i,.fx-star,.primary::after,.rarity.rainbow,.scene .cand .tap-tag,.bar .fill{animation:none}
+  .burst{display:none}
+}
+
+/* 候補カードの収まり調整（TAPタグ追加分）と台詞の位置 */
+.scene .cand{height:268px}
+.scene .cand .cicon{width:74px;height:74px}
+.myu-dialog{top:54px;bottom:auto}
+@media (max-width:380px){ .myu-dialog{bottom:auto} }
+
 </style>
 </head>
 <body>
@@ -210,7 +418,11 @@ p.lead{text-align:center;color:var(--muted);font-size:13px;margin:0 0 14px}
 <div class="nebula"></div>
 <div class="app">
   <header class="topbar">
-    <div class="brand"><span class="moon">☽</span> ミューの今日の運勢ガチャ</div>
+    <div class="brand"><span class="brand-mark">☽</span><span class="brand-text"><strong>ミューの今日の運勢ガチャ</strong><small>MYU'S DAILY FORTUNE</small></span></div>
+    <div class="hud-stack">
+      <span class="hud-chip" id="hudDate">----/--/--</span>
+      <span class="hud-chip gold" id="hudState">今日の儀式</span>
+    </div>
     <div class="topbtns">
       <button id="btnHistory" class="ghost">履歴</button>
       <button id="btnSettings" class="ghost">設定</button>
@@ -219,7 +431,15 @@ p.lead{text-align:center;color:var(--muted);font-size:13px;margin:0 0 14px}
 
   <main id="view"></main>
   <footer class="foot">結果は今日の分として固定されます ／ 生年月日そのものは保存せず、生まれ年と占いに使うコードだけを端末内に保存します</footer>
+  <nav class="game-nav" aria-label="メインメニュー">
+    <button id="navToday" class="gnav active"><span class="gnav-icon">☾</span><span>今日の運勢</span></button>
+    <button id="navCards" class="gnav"><span class="gnav-icon">✦</span><span>カード</span></button>
+    <button id="navHistory" class="gnav"><span class="gnav-icon">☰</span><span>履歴</span></button>
+    <button id="navSettings" class="gnav"><span class="gnav-icon">⚙</span><span>設定</span></button>
+  </nav>
 </div>
+<div id="fxOverlay" class="fx-overlay" aria-hidden="true"><div class="fx-rings"><i></i><i></i><i></i></div><div class="fx-star">✦</div><div class="fx-text" id="fxText">運勢を読み解いています</div><div class="fx-sub">FORTUNE LOADING</div></div>
+<div id="screenFlash" class="screen-flash" aria-hidden="true"></div>
 
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
   <div class="modalcard">
@@ -2148,12 +2368,63 @@ function sndPick() { tone(880, 0, 0.25); tone(1318, 0.09, 0.35);}
 function sndFlip() { tone(660, 0, 0.18);}
 function sndRainbow() { [523, 659, 784, 1046, 1318].forEach(function (f, i) { tone(f, i * 0.08, 0.4, 'triangle');});}
 function sndGold() { [784, 988, 1174].forEach(function (f, i) { tone(f, i * 0.07, 0.3, 'triangle');});}
+function sndDeal() { [392, 523, 659, 784].forEach(function (f, i) { tone(f, i * 0.07, 0.22, 'triangle');});}
 
 function toast(msg) {
 var t = document.querySelector('.toast');
 if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t);}
 t.textContent = msg; t.classList.add('on');
 setTimeout(function () { t.classList.remove('on');}, 2200);
+}
+var currentScreen = 'top';
+function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+function showFx(text, dur, cb) {
+var ov = document.getElementById('fxOverlay');
+if (!ov) { if (cb) cb(); return; }
+document.getElementById('fxText').textContent = text;
+ov.classList.add('on');
+setTimeout(function () { ov.classList.remove('on'); if (cb) cb(); }, dur || 950);
+}
+function flashFx(kind) {
+var f = document.getElementById('screenFlash');
+if (!f) return;
+f.className = 'screen-flash on ' + (kind || '');
+setTimeout(function () { f.className = 'screen-flash'; }, 620);
+}
+function burstFx(el, kind) {
+if (!el || !el.getBoundingClientRect) return;
+var r = el.getBoundingClientRect();
+var box = document.createElement('div');
+box.className = 'burst ' + (kind || '');
+box.style.left = (r.left + r.width / 2) + 'px';
+box.style.top = (r.top + r.height / 2) + 'px';
+var n = kind === 'rainbow' ? 22 : kind === 'gold' ? 16 : 10;
+for (var i = 0; i < n; i++) {
+var sp = document.createElement('i');
+var ang = (360 / n) * i + Math.random() * 18;
+var dist = 54 + Math.random() * (kind ? 62 : 34);
+sp.style.setProperty('--a', ang + 'deg');
+sp.style.setProperty('--d', dist + 'px');
+sp.style.animationDelay = (Math.random() * 0.08) + 's';
+box.appendChild(sp);
+}
+document.body.appendChild(box);
+setTimeout(function () { box.remove(); }, 980);
+}
+function updateHud() {
+var dEl = document.getElementById('hudDate'); if (dEl) dEl.textContent = TODAY.replace(/-/g, '/');
+var sEl = document.getElementById('hudState'); if (!sEl) return;
+var txt = '今日の儀式';
+if (!profile) txt = 'プロフィール登録';
+else if (day && day.omakase) txt = 'おまかせ一占';
+else if (day && day.results && day.setup) txt = '開封 ' + day.flipped.length + ' / ' + day.setup.order.length;
+else if (day && day.choice !== null) txt = '運勢確定';
+else txt = 'STEP 1｜選ぶ';
+sEl.textContent = txt;
+var map = { top: 'navToday', cards: 'navCards', detail: 'navCards', history: 'navHistory', settings: 'navSettings' };
+['navToday','navCards','navHistory','navSettings'].forEach(function (id) {
+var b = document.getElementById(id); if (b) b.classList.toggle('active', map[currentScreen] === id);
+});
 }
 
 // ---------- 画面：トップ＝選択 ----------
@@ -2191,9 +2462,12 @@ function assignImages() {
 if (!day || !day.results) return;
 for (var k in day.results) assignOne(day.results[k], day.choice);
 }
-function setView(html) {
+function setView(html, screen) {
+if (screen) currentScreen = screen;
+document.body.setAttribute('data-screen', currentScreen);
 view.innerHTML = html;
 view.classList.remove('vin'); void view.offsetWidth; view.classList.add('vin');
+updateHud();
 window.scrollTo(0, 0);
 }
 function sceneKey() { return (typeof day !== 'undefined' && day && day.setup && day.setup.medium === 'stone') ? 'choice-stones2.webp' : 'choice-tarot2.webp'; }
@@ -2203,7 +2477,7 @@ var html = '<p class="date">' + TODAY.replace(/-/g, '/') + '</p>';
 if (!profile) {
 html += '<div class="scene" style="min-height:520px"><img class="bg" src="' + A('top-hero.webp') + '" alt="">' + circleSvg() + '<div class="parts" id="parts"></div>' +
 '<div class="sceneIn"><h2 class="title">今日の運勢を占います</h2><p class="lead">最初に一度だけ、占い用プロフィールの登録をお願いします。</p><button class="primary" id="goRegister">プロフィールを登録する</button></div></div>';
-setView(html);
+setView(html, 'top');
 spawnParts();
 document.getElementById('goRegister').onclick = openModal;
 return;
@@ -2214,14 +2488,14 @@ html += '<h2 class="title">今日のおまかせ一占</h2><p class="lead">選�
 '<div class="hero"><img src="' + A(frontFor(r)) + '" alt="" class="' + (r.imgCls || '') + '"' + heroStyle(r.key) + '><div class="shade"></div>' + (r.tint ? '<div class="tint" style="background:' + r.tint + '"></div>' : '') + (r.key === 'number' && r.num ? '<div class="bignum">' + r.num + '</div>' : '') +
 '<div class="hinfo"><span class="type">' + esc(r.type) + '</span><div class="head">' + esc(r.head) + '</div></div></div>' +
 '<button class="primary bigbtn" id="goDetail">結果を見る</button>';
-setView(html);
+setView(html, 'top');
 document.getElementById('goDetail').onclick = function () { renderDetail(r, 'top');};
 return;
 }
 if (day.choice!== null && day.results) {
 html += '<div class="scene" style="min-height:460px"><img class="bg" src="' + A('top-hero.webp') + '" alt="">' + circleSvg() + '<div class="parts" id="parts"></div>' +
 '<div class="sceneIn"><h2 class="title">今日の運勢は決まっています</h2><p class="lead">「あなたの選択により今日の運勢が導かれました」</p><button class="primary" id="goCards">カードを見る</button></div></div>';
-setView(html);
+setView(html, 'top');
 spawnParts();
 document.getElementById('goCards').onclick = renderCards;
 return;
@@ -2229,25 +2503,32 @@ return;
 var med = day.setup.medium;
 html += '<h2 class="title">直感でひとつ、選んでください</h2>' +
 '<p class="lead">' + (med === 'tarot'? '今日はタロットの日。3枚のカードから1枚を。': '今日は石の日。袋の中の3つの石から1つを。') + '</p>';
-html += '<div class="scene"><img class="bg" style="object-position:center 20%" src="' + A('top-hero.webp') + '" alt="">' + circleSvg() + '<div class="parts" id="parts"></div><div class="beam" id="beam"></div><div class="candRow">';
+html += '<div class="quest-track"><span class="qt on"><b>1</b>選ぶ</span><i></i><span class="qt"><b>2</b>めくる</span><i></i><span class="qt"><b>3</b>結果を見る</span></div>';
+html += '<div class="scene"><img class="bg" style="object-position:center 20%" src="' + A('top-hero.webp') + '" alt="">' + circleSvg() + '<div class="parts" id="parts"></div><div class="beam" id="beam"></div>' +
+'<div class="scene-hud"><span>✦ 今日の儀式</span><span>' + (med === 'tarot'? 'タロットの日': '石の日') + '</span></div>' +
+'<div class="myu-dialog"><span class="speaker">ミュー</span><p>' + (med === 'tarot'? '直感で選んでね。ピンときたカードが、今日の鍵だよ。': '直感で選んでね。ピンときた石が、今日の鍵だよ。') + '</p></div><div class="candRow">';
 day.setup.cand.forEach(function (mi) {
 var M = FG.MASTER[mi];
 html += '<button class="cand" data-mi="' + mi + '"><span class="num">' + M[0] + '</span>' +
 '<img class="cicon" src="' + A((med === 'stone' ? 'stone-' : 'flower-') + ('0' + (mi + 1)).slice(-2) + '.webp') + '" alt="">' +
 '<div class="cname"><span class="dot" style="background:' + COLOR_DOT[M[1]] + '"></span>' + (M[1].endsWith('色')? esc(M[1]): esc(M[1]) + '色') + '</div>' +
 '<div class="fname">模様<br>' + esc(M[2]).replace('チョコレートコスモス', 'チョコレート<wbr>コスモス').replace('ルリタマアザミ', 'ルリタマ<wbr>アザミ') + '</div>' +
-(med === 'stone'? '<div class="shape">' + esc(M[4]) + '</div>': '') + '</button>';
+(med === 'stone'? '<div class="shape">' + esc(M[4]) + '</div>': '') + '<span class="tap-tag">TAP</span></button>';
 });
 html += '</div></div>';
-setView(html);
+setView(html, 'top');
 spawnParts();
 Array.prototype.forEach.call(view.querySelectorAll('.cand'), function (el) {
 el.onclick = function () {
+if (view.classList.contains('choosing')) return;
+view.classList.add('choosing');
 var mi = parseInt(el.getAttribute('data-mi'), 10);
 el.classList.add('picked');
+Array.prototype.forEach.call(view.querySelectorAll('.cand'), function (c) { if (c !== el) c.classList.add('dimmed'); });
 document.getElementById('beam').classList.add('on');
-sndPick();
+sndPick(); vibrate(25); burstFx(el, 'gold');
 setTimeout(function () {
+showFx('運命の糸を結んでいます', 980, function () {
 day.choice = mi;
 var firstMuse = !(LS.get('muse_track', { seen: false}).seen);
 day.results = FG.generateAll(TODAY, profile, mi, Object.assign({}, used), museForce());
@@ -2255,29 +2536,39 @@ assignImages();
 if (firstMuse && day.results.muse.rainbow) day.results.muse.sub += ' ／ はじめての方へ、特別な一枚です';
 noteMuse(day.results.muse);
 saveDay();
-renderCards();
-}, 650);
+renderCards(true);
+sndDeal();
+});
+}, 520);
 };
 });
 }
 
 // ---------- 画面：カード一覧 ----------
-function renderCards() {
+function renderCards(dealt) {
 setDetailBg(false);
 if (!day.results) { renderTop(); return;}
 if (day.results.tarot && !day.results.tarot.img) assignImages();
-var html = '<p class="date">' + TODAY.replace(/-/g, '/') + '</p><h2 class="title">今日のカード</h2><p class="lead">' + (day.flipped.length >= day.setup.order.length ? '今日の運勢はすべて開きました。結果は「履歴」からいつでも見返せます。' : '光っているカードは当たりの印。めくりたいものだけ、どうぞ。') + '</p><div class="grid">';
+var total = day.setup.order.length, opened = day.flipped.length;
+var html = '<div class="board-head"><div class="bh-text"><span class="kicker">✦ SUMMON BOARD ✦</span><h2 class="title">今日のカード</h2></div>' +
+'<div class="progress-orb"><strong>' + opened + '</strong><span>/ ' + total + '</span><small>開封</small></div></div>' +
+'<div class="progress-track"><i style="width:' + Math.round(opened / total * 100) + '%"></i></div>' +
+'<div class="quest-track small"><span class="qt done"><b>1</b>選ぶ</span><i></i><span class="qt on"><b>2</b>めくる</span><i></i><span class="qt"><b>3</b>結果を見る</span></div>' +
+'<p class="lead">' + (opened >= total ? '今日の運勢はすべて開きました。結果は「履歴」からいつでも見返せます。' : '光っているカードは当たりの印。めくりたいものだけ、どうぞ。') + '</p><div class="grid' + (dealt ? ' deal-in' : '') + '">';
 day.setup.order.forEach(function (key, oi) {
 var r = day.results[key];
 var flipped = day.flipped.indexOf(key) >= 0;
 var sparkCls = r.spark === 'rainbow'? ' spark-rainbow': r.spark === 'gold'? ' spark-gold': '';
-html += '<button class="fcard' + sparkCls + (flipped? ' flipped': '') + '" data-key="' + key + '" style="animation-delay:' + (oi * 0.45).toFixed(2) + 's"><span class="glow"></span><span class="inner">' +
-'<span class="face back"><img src="' + A('back-' + key + '.webp') + '" alt=""><span class="info"><span class="type">' + esc(r.type) + '</span><span class="tap">タップでめくる</span></span></span>' +
+var sparkTag = r.spark === 'rainbow' ? '<span class="rarity rainbow">✦ 大当たり</span>' : r.spark === 'gold' ? '<span class="rarity gold">✦ 当たり</span>' : '';
+html += '<button class="fcard' + sparkCls + (flipped? ' flipped': '') + '" data-key="' + key + '" style="--i:' + oi + '">' +
+(flipped ? '<span class="card-state open">開封済</span>' : '<span class="card-state">未開封</span>') + '<span class="glow"></span><span class="inner">' +
+'<span class="face back"><img src="' + A('back-' + key + '.webp') + '" alt=""><span class="info"><span class="type">' + esc(r.type) + '</span>' + sparkTag + '<span class="tap">タップでめくる</span></span></span>' +
 '<span class="face front"><img src="' + A(frontFor(r)) + '" alt="" class="' + (r.imgCls || '') + '">' + (r.tint ? '<span class="tint" style="background:' + r.tint + '"></span>' : '') + '<span class="info"><span class="type">' + esc(r.type) + '</span><span class="head' + (r.head.length >= 11? ' long': '') + '">' + esc(r.head) + '</span></span></span>' +
 '</span></button>';
 });
 html += '</div>';
-setView(html);
+setView(html, 'cards');
+if (dealt) setTimeout(function () { var g = view.querySelector('.grid'); if (g) g.classList.remove('deal-in'); }, 1800);
 Array.prototype.forEach.call(view.querySelectorAll('.fcard'), function (el) {
 el.onclick = function () {
 var key = el.getAttribute('data-key');
@@ -2285,6 +2576,10 @@ var r = day.results[key];
 if (day.flipped.indexOf(key) < 0) {
 day.flipped.push(key); pushHistory(key, r); commitIds(r); saveDay();
 el.classList.add('flipped');
+el.classList.add('revealing');
+vibrate(r.spark ? [20, 40, 20] : 15);
+updateHud();
+setTimeout(function () { burstFx(el, r.spark || ''); if (r.spark) flashFx(r.spark); }, 380);
 if (r.spark === 'rainbow') sndRainbow(); else if (r.spark === 'gold') sndGold(); else sndFlip();
 var seq = (window.__flipSeq = (window.__flipSeq || 0) + 1);
 setTimeout(function () { if (window.__flipSeq === seq) renderDetail(r, 'cards'); }, 1600);
@@ -2296,7 +2591,7 @@ renderDetail(r, 'cards');
 }
 
 // ---------- 画面：結果詳細 ----------
-function sectionHtml(s) {
+function sectionHtml(s, idx) {
 var inner = '';
 if (s.tiles) {
 inner = '<div class="tiles">' + s.tiles.map(function (t) { return '<div class="tile"><div class="k">' + esc(t[0]) + '</div><div class="v">' + esc(t[1]) + '</div></div>';}).join('') + '</div>';
@@ -2307,7 +2602,7 @@ inner = '<div class="bars">' + s.bars.map(function (b) { return '<div class="bar
 } else {
 inner = '<p>' + esc(s.t) + '</p>';
 }
-return '<section class="sect"><h3>' + esc(s.h) + '</h3>' + inner + '</section>';
+return '<section class="sect"><span class="sect-badge">' + ('0' + ((idx || 0) + 1)).slice(-2) + '</span><div class="sect-body"><h3>' + esc(s.h) + '</h3>' + inner + '</div></section>';
 }
 function shareText(r) {
 var lines = ['' + TODAY.replace(/-/g, '/'), r.type + '：' + r.head];
@@ -2323,13 +2618,14 @@ document.body.style.backgroundAttachment = on ? 'fixed' : '';
 }
 function renderDetail(r, from) {
 setDetailBg(true);
-var html = '<div class="hero"><img src="' + A(frontFor(r)) + '" alt="" class="' + (r.imgCls || '') + '"' + heroStyle(r.key) + '><div class="shade"></div>' + (r.tint ? '<div class="tint" style="background:' + r.tint + '"></div>' : '') + (r.key === 'number' && r.num ? '<div class="bignum">' + r.num + '</div>' : '') +
+var banner = r.spark === 'rainbow' ? '<div class="result-banner rainbow"><span>✦ RESULT ✦</span><strong>レインボー大当たり</strong></div>' : r.spark === 'gold' ? '<div class="result-banner gold"><span>✦ RESULT ✦</span><strong>金の当たり</strong></div>' : '<div class="result-banner"><span>✦ RESULT ✦</span><strong>結果発表</strong></div>';
+var html = banner + '<div class="hero result-hero' + (r.spark ? ' spark-' + r.spark : '') + '"><img src="' + A(frontFor(r)) + '" alt="" class="' + (r.imgCls || '') + '"' + heroStyle(r.key) + '><div class="shade"></div>' + (r.tint ? '<div class="tint" style="background:' + r.tint + '"></div>' : '') + (r.key === 'number' && r.num ? '<div class="bignum">' + r.num + '</div>' : '') +
 '<div class="hinfo"><span class="type">' + esc(r.type) + '</span><div class="head">' + esc(r.head) + '</div>' +
 (r.sub? '<div class="sub">' + esc(r.sub) + '</div>': '') + '</div></div>';
-html += '<div class="sections">' + r.sections.map(sectionHtml).join('') + '</div>';
+html += '<div class="sections">' + r.sections.map(function (sec, i) { return sectionHtml(sec, i); }).join('') + '</div>';
 html += '<div class="actions"><button class="imgbtn" id="shareText">テキストをコピー</button><button class="imgbtn" id="shareImg">結果を画像で保存</button></div>';
 html += '<div class="backrow"><button class="imgbtn" id="backBtn">戻る</button></div>';
-setView(html);
+setView(html, 'detail');
 document.getElementById('backBtn').onclick = function () { if (from === 'history') renderHistory(); else if (from === 'top') renderTop(); else renderCards();};
 document.getElementById('shareText').onclick = function () {
 var txt = shareText(r);
@@ -2381,7 +2677,7 @@ html += '<button class="hchip" data-date="' + d + '" data-key="' + k + '">' + es
 }
 html += '</div></div>';
 });
-setView(html);
+setView(html, 'history');
 Array.prototype.forEach.call(view.querySelectorAll('.hchip'), function (el) {
 el.onclick = function () { renderDetail(history[el.getAttribute('data-date')][el.getAttribute('data-key')], 'history');};
 });
@@ -2402,7 +2698,7 @@ var html = '<h2 class="title">設定</h2>' +
 '<div class="setrow"><div>デバッグ<small>今日の結果を消して、選び直せるようにします（確認用・あとで外します）。</small></div>' +
 '<button class="ghost" id="dbgReset">今日の結果をリセット</button></div>' +
 (p && p.setsuNote? '<p class="lead">※生まれた日が節入りの前後に当たるため、生まれた時刻によって月の干支が変わることがあります。</p>': '') + '<p class="lead" style="margin-top:14px">登録し直した場合、今日の結果が決まっているときは明日から反映されます。</p>';
-setView(html);
+setView(html, 'settings');
 document.getElementById('swOmakase').onchange = function (e) { settings.omakase = e.target.checked; LS.set('settings', settings); toast(e.target.checked? 'おまかせ一占をオンにしました（明日から）': 'おまかせ一占をオフにしました');};
 document.getElementById('swSound').onchange = function (e) { settings.sound = e.target.checked; LS.set('settings', settings);};
 document.getElementById('reReg').onclick = openModal;
@@ -2443,6 +2739,12 @@ renderTop();
 
 document.getElementById('btnHistory').onclick = renderHistory;
 document.getElementById('btnSettings').onclick = renderSettings;
+var navToday = document.getElementById('navToday'), navCards = document.getElementById('navCards'), navHistory = document.getElementById('navHistory'), navSettings = document.getElementById('navSettings');
+if (navToday) navToday.onclick = function () { renderTop(); };
+if (navCards) navCards.onclick = function () { if (day && day.results) renderCards(); else { renderTop(); toast('まずは今日の候補を選んでください'); } };
+if (navHistory) navHistory.onclick = renderHistory;
+if (navSettings) navSettings.onclick = renderSettings;
+updateHud();
 
 // ---------- 星空 ----------
 (function stars() {
