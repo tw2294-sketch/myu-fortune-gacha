@@ -434,6 +434,17 @@ h2.title{font-size:22px;letter-spacing:.06em}
 .scene .cand.stone-only{justify-content:center;gap:16px}
 .scene .cand.stone-only .cicon{width:126px;height:126px;filter:drop-shadow(0 0 16px rgba(255,233,168,.45))}
 
+/* 石の日：枠も数字もなく、石だけが光って浮かぶ */
+.scene .cand.stone-pick{background:transparent;border:none;box-shadow:none;backdrop-filter:none;height:auto;min-height:120px;padding:4px 0 10px;justify-content:center;overflow:visible}
+.scene .cand.stone-pick::after{opacity:.45}
+.scene .cand.stone-pick .cicon{width:96px;height:96px;object-fit:contain;mix-blend-mode:screen;border-radius:0;
+  filter:drop-shadow(0 0 14px rgba(255,233,168,.35));animation:floaty 3.6s ease-in-out infinite}
+.scene .candRow .cand.stone-pick:nth-child(2) .cicon{animation-delay:.6s}
+.scene .candRow .cand.stone-pick:nth-child(3) .cicon{animation-delay:1.2s}
+.scene .cand.stone-pick.picked{transform:scale(1.1)}
+.scene .cand.stone-pick.picked .cicon{filter:drop-shadow(0 0 26px rgba(255,240,200,.85))}
+.choosing .cand.stone-pick:not(.picked){opacity:.35}
+
 </style>
 </head>
 <body>
@@ -2548,9 +2559,8 @@ html += '<div class="scene"><img class="bg" style="object-position:center 20%" s
 day.setup.cand.forEach(function (mi) {
 var M = FG.MASTER[mi];
 if (med === 'stone') {
-html += '<button class="cand stone-only" data-mi="' + mi + '"><span class="num">' + M[0] + '</span>' +
-'<img class="cicon" src="' + A('stone-' + ('0' + (mi + 1)).slice(-2) + '.webp') + '" alt="">' +
-'<span class="tap-tag">TAP</span></button>';
+html += '<button class="cand stone-pick" data-mi="' + mi + '" aria-label="石を選ぶ">' +
+'<img class="cicon" src="' + A('stonepick-' + ('0' + (mi + 1)).slice(-2) + '.webp') + '" alt=""></button>';
 } else {
 html += '<button class="cand" data-mi="' + mi + '"><span class="num">' + M[0] + '</span>' +
 '<img class="cicon" src="' + A('flower-' + ('0' + (mi + 1)).slice(-2) + '.webp') + '" alt="">' +
