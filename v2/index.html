@@ -411,6 +411,25 @@ h2.title{font-size:22px;letter-spacing:.06em}
 .myu-dialog{top:54px;bottom:auto}
 @media (max-width:380px){ .myu-dialog{bottom:auto} }
 
+/* 祝福カードの光の演出 */
+.blessing{position:fixed;z-index:76;width:0;height:0;pointer-events:none}
+.blessing .bl-bloom{position:absolute;left:0;top:0;width:300px;height:300px;margin:-150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,240,200,.95) 0%,rgba(255,214,120,.5) 38%,transparent 68%);animation:blBloom 1.25s ease-out forwards}
+.blessing.rainbow .bl-bloom{background:radial-gradient(circle,rgba(255,255,255,.98) 0%,rgba(190,220,255,.55) 30%,rgba(255,180,230,.4) 52%,transparent 70%)}
+@keyframes blBloom{0%{transform:scale(.25);opacity:0}22%{opacity:1}100%{transform:scale(1.9);opacity:0}}
+.blessing .bl-beam{position:absolute;left:-34px;top:-58vh;width:68px;height:62vh;border-radius:40px;
+  background:linear-gradient(180deg,transparent,rgba(255,230,160,.75) 45%,rgba(255,240,200,.95));filter:blur(5px);
+  transform-origin:bottom;animation:blBeam 1.3s ease-out forwards}
+.blessing.rainbow .bl-beam{background:linear-gradient(180deg,transparent,rgba(200,225,255,.8) 45%,rgba(255,255,255,.95))}
+@keyframes blBeam{0%{transform:scaleY(.2);opacity:0}25%{opacity:1}100%{transform:scaleY(1);opacity:0}}
+.blessing .bl-ring{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px;border-radius:50%;
+  border:2px solid rgba(255,230,160,.9);box-shadow:0 0 18px rgba(255,214,120,.7);animation:blRing 1.1s ease-out forwards}
+@keyframes blRing{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.blessing i{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#ffedb5;
+  box-shadow:0 0 8px rgba(255,220,140,1);opacity:0;animation:blRise 1.2s ease-out forwards}
+@keyframes blRise{0%{opacity:0;transform:translate(-50%,0) scale(.6)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),-190px) scale(1.15)}}
+@media (prefers-reduced-motion: reduce){ .blessing{display:none} }
+
 </style>
 </head>
 <body>
@@ -2385,6 +2404,21 @@ document.getElementById('fxText').textContent = text;
 ov.classList.add('on');
 setTimeout(function () { ov.classList.remove('on'); if (cb) cb(); }, dur || 950);
 }
+function blessingFx(el, kind) {
+if (!el || !el.getBoundingClientRect) return;
+var r = el.getBoundingClientRect();
+var box = document.createElement('div');
+box.className = 'blessing ' + (kind || 'gold');
+box.style.left = (r.left + r.width / 2) + 'px';
+box.style.top = (r.top + r.height / 2) + 'px';
+var inner = '<span class="bl-bloom"></span><span class="bl-beam"></span><span class="bl-ring"></span>';
+for (var i = 0; i < 10; i++) {
+inner += '<i style="--x:' + (Math.random() * 90 - 45).toFixed(0) + 'px;animation-delay:' + (Math.random() * 0.35).toFixed(2) + 's;animation-duration:' + (0.9 + Math.random() * 0.6).toFixed(2) + 's"></i>';
+}
+box.innerHTML = inner;
+document.body.appendChild(box);
+setTimeout(function () { box.remove(); }, 1900);
+}
 function flashFx(kind) {
 var f = document.getElementById('screenFlash');
 if (!f) return;
@@ -2554,12 +2588,12 @@ var html = '<div class="board-head"><div class="bh-text"><span class="kicker">�
 '<div class="progress-orb"><strong>' + opened + '</strong><span>/ ' + total + '</span><small>開封</small></div></div>' +
 '<div class="progress-track"><i style="width:' + Math.round(opened / total * 100) + '%"></i></div>' +
 '<div class="quest-track small"><span class="qt done"><b>1</b>選ぶ</span><i></i><span class="qt on"><b>2</b>めくる</span><i></i><span class="qt"><b>3</b>結果を見る</span></div>' +
-'<p class="lead">' + (opened >= total ? '今日の運勢はすべて開きました。結果は「履歴」からいつでも見返せます。' : '光っているカードは当たりの印。めくりたいものだけ、どうぞ。') + '</p><div class="grid' + (dealt ? ' deal-in' : '') + '">';
+'<p class="lead">' + (opened >= total ? '今日の運勢はすべて開きました。結果は「履歴」からいつでも見返せます。' : '光をまとったカードは、今日の祝福の印です。めくりたいものだけ、どうぞ。') + '</p><div class="grid' + (dealt ? ' deal-in' : '') + '">';
 day.setup.order.forEach(function (key, oi) {
 var r = day.results[key];
 var flipped = day.flipped.indexOf(key) >= 0;
 var sparkCls = r.spark === 'rainbow'? ' spark-rainbow': r.spark === 'gold'? ' spark-gold': '';
-var sparkTag = r.spark === 'rainbow' ? '<span class="rarity rainbow">✦ 大当たり</span>' : r.spark === 'gold' ? '<span class="rarity gold">✦ 当たり</span>' : '';
+var sparkTag = r.spark === 'rainbow' ? '<span class="rarity rainbow">✦ 虹の祝福</span>' : r.spark === 'gold' ? '<span class="rarity gold">✦ 祝福</span>' : '';
 html += '<button class="fcard' + sparkCls + (flipped? ' flipped': '') + '" data-key="' + key + '" style="--i:' + oi + '">' +
 (flipped ? '<span class="card-state open">開封済</span>' : '<span class="card-state">未開封</span>') + '<span class="glow"></span><span class="inner">' +
 '<span class="face back"><img src="' + A('back-' + key + '.webp') + '" alt=""><span class="info"><span class="type">' + esc(r.type) + '</span>' + sparkTag + '<span class="tap">タップでめくる</span></span></span>' +
@@ -2579,7 +2613,7 @@ el.classList.add('flipped');
 el.classList.add('revealing');
 vibrate(r.spark ? [20, 40, 20] : 15);
 updateHud();
-setTimeout(function () { burstFx(el, r.spark || ''); if (r.spark) flashFx(r.spark); }, 380);
+setTimeout(function () { burstFx(el, r.spark || ''); if (r.spark) { flashFx(r.spark); blessingFx(el, r.spark); } }, 380);
 if (r.spark === 'rainbow') sndRainbow(); else if (r.spark === 'gold') sndGold(); else sndFlip();
 var seq = (window.__flipSeq = (window.__flipSeq || 0) + 1);
 setTimeout(function () { if (window.__flipSeq === seq) renderDetail(r, 'cards'); }, 1600);
@@ -2618,7 +2652,7 @@ document.body.style.backgroundAttachment = on ? 'fixed' : '';
 }
 function renderDetail(r, from) {
 setDetailBg(true);
-var banner = r.spark === 'rainbow' ? '<div class="result-banner rainbow"><span>✦ RESULT ✦</span><strong>レインボー大当たり</strong></div>' : r.spark === 'gold' ? '<div class="result-banner gold"><span>✦ RESULT ✦</span><strong>金の当たり</strong></div>' : '<div class="result-banner"><span>✦ RESULT ✦</span><strong>結果発表</strong></div>';
+var banner = r.spark === 'rainbow' ? '<div class="result-banner rainbow"><span>✦ RESULT ✦</span><strong>虹の大祝福</strong></div>' : r.spark === 'gold' ? '<div class="result-banner gold"><span>✦ RESULT ✦</span><strong>祝福の光</strong></div>' : '<div class="result-banner"><span>✦ RESULT ✦</span><strong>結果発表</strong></div>';
 var html = banner + '<div class="hero result-hero' + (r.spark ? ' spark-' + r.spark : '') + '"><img src="' + A(frontFor(r)) + '" alt="" class="' + (r.imgCls || '') + '"' + heroStyle(r.key) + '><div class="shade"></div>' + (r.tint ? '<div class="tint" style="background:' + r.tint + '"></div>' : '') + (r.key === 'number' && r.num ? '<div class="bignum">' + r.num + '</div>' : '') +
 '<div class="hinfo"><span class="type">' + esc(r.type) + '</span><div class="head">' + esc(r.head) + '</div>' +
 (r.sub? '<div class="sub">' + esc(r.sub) + '</div>': '') + '</div></div>';
