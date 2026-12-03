@@ -430,6 +430,10 @@ h2.title{font-size:22px;letter-spacing:.06em}
 @keyframes blRise{0%{opacity:0;transform:translate(-50%,0) scale(.6)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),-190px) scale(1.15)}}
 @media (prefers-reduced-motion: reduce){ .blessing{display:none} }
 
+/* 石の日は石だけを見せて選ばせる */
+.scene .cand.stone-only{justify-content:center;gap:16px}
+.scene .cand.stone-only .cicon{width:126px;height:126px;filter:drop-shadow(0 0 16px rgba(255,233,168,.45))}
+
 </style>
 </head>
 <body>
@@ -2543,11 +2547,17 @@ html += '<div class="scene"><img class="bg" style="object-position:center 20%" s
 '<div class="myu-dialog"><span class="speaker">ミュー</span><p>' + (med === 'tarot'? '直感で選んでね。ピンときたカードが、今日の鍵だよ。': '直感で選んでね。ピンときた石が、今日の鍵だよ。') + '</p></div><div class="candRow">';
 day.setup.cand.forEach(function (mi) {
 var M = FG.MASTER[mi];
+if (med === 'stone') {
+html += '<button class="cand stone-only" data-mi="' + mi + '"><span class="num">' + M[0] + '</span>' +
+'<img class="cicon" src="' + A('stone-' + ('0' + (mi + 1)).slice(-2) + '.webp') + '" alt="">' +
+'<span class="tap-tag">TAP</span></button>';
+} else {
 html += '<button class="cand" data-mi="' + mi + '"><span class="num">' + M[0] + '</span>' +
-'<img class="cicon" src="' + A((med === 'stone' ? 'stone-' : 'flower-') + ('0' + (mi + 1)).slice(-2) + '.webp') + '" alt="">' +
+'<img class="cicon" src="' + A('flower-' + ('0' + (mi + 1)).slice(-2) + '.webp') + '" alt="">' +
 '<div class="cname"><span class="dot" style="background:' + COLOR_DOT[M[1]] + '"></span>' + (M[1].endsWith('色')? esc(M[1]): esc(M[1]) + '色') + '</div>' +
 '<div class="fname">模様<br>' + esc(M[2]).replace('チョコレートコスモス', 'チョコレート<wbr>コスモス').replace('ルリタマアザミ', 'ルリタマ<wbr>アザミ') + '</div>' +
-(med === 'stone'? '<div class="shape">' + esc(M[4]) + '</div>': '') + '<span class="tap-tag">TAP</span></button>';
+'<span class="tap-tag">TAP</span></button>';
+}
 });
 html += '</div></div>';
 setView(html, 'top');
